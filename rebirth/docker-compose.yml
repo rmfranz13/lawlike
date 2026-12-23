@@ -1,0 +1,4 @@
+services:
+  rebirth:
+    build: .
+    volumes: [".:/rebirth"]

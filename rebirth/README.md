@@ -65,3 +65,46 @@ exits agree only partly.
   the sample agreed with each other only at 0.47 (`turing`) and 0.79 (`queue`). No threshold or definition changed.
   That plumbing run already hinted that R3 would fail, so R3 was not blind.
 - At the same point it was clear that `edit` and `uniform` exits depend on length only, so they're uninformative for R3.
+
+## 5. What came out (2026-12-23; full tables in `out/report.md`)
+
+![summary](out/rebirth.png)
+
+**By the rule fixed in section 3, this is a dead end on one count:** what comes *out* of blank isn't
+machine-independent. Among strings of equal length, no informative pair of machines agrees on which are the likelier
+newborns (R3: +0.12, -0.19, -0.21). All they share is that newborns are short.
+
+The rest depends on the machine, but in an organised way:
+
+- **Pile-up splits exactly by in-place versus fresh output** (R2). If doing nothing loses you, a mind with 3 of 12 bits
+  left already has nearly a newborn's future (overlap 0.69, 0.92). If doing nothing keeps you, it's still
+  mostly tied to its past (0.15, 0.17). The general bet on pile-up fails: 2 of 4.
+- **Blank is a junction on three machines and recedes on the fourth** (R1). `edit` has two ways to grow and one
+  to shrink, so memory drifts upward and visits to blank fall about 4x per 2 extra bits. `copy` is still
+  falling slowly (3% at the last step), so its limit isn't settled.
+- **Most deep forgetting is total on three machines** (R4). On `edit` only 2.7% of dips touch blank.
+- **Carry-over grows with the lowest point reached** on `edit` and `copy`; `turing` and `queue` had too few partial dips to say.
+
+**True on all four:** blank is never a trap, and no degraded state spreads evenly over everything (at most 62 effective
+successors out of 8191). Both are weak: the first is largely built in, the second follows from favouring short programs.
+
+**Exploratory.** `copy` has far more ways into blank than out (158 vs 56 effective); the others are close to symmetric.
+Prefix-tree exponents are 0.76-0.79 on three machines, but the fits bend (R² 0.976-0.993), so this isn't evidence of a fractal.
+
+**Limits.** At most 12 bits, tiny programs, four hand-picked machines. In-place versus fresh is a modelling choice the
+toy can't make. Nothing here bears on whether any of this is like anything, or on what happens when a person dies.
+
+## 6. Where to go next
+
+The open question is no longer "what happens at blank" but "is the default to keep the past or to lose it?".
+Algorithmic priors can't settle that: switching between the two is a constant-size change of machine, and near blank
+constants are everything. Müller's rule that only machine-independent predictions count would then say the theory makes *no*
+prediction about rebirth, unless some extra principle fixes the default. A test would be a family of machines that slides
+from one default to the other, looking for a sharp threshold rather than a smooth blend.
+
+## 7. Running it
+
+    cd rebirth && docker compose up      # self-tests, matrices, analysis, report
+
+About 20 minutes on 2 cores, 3 GB of disk for the cache, 4 GB of RAM. Docker packaging has not been tested yet; the same three
+scripts were run directly with Python.
