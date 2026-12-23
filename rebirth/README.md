@@ -57,3 +57,11 @@ machines. Only what holds on all four machines counts as a finding.
 
 **Predictions:** pile-up supported; fresh-output machines hit blank far more often than in-place ones; the
 exits agree only partly.
+
+## 4. Change log
+
+- **2026-12-23, before the main run, after a plumbing run at n <= 8 with 20,000 tables whose numbers were seen.**
+  Blank's exits on `turing` and `queue` now come from all 15^6 tables instead of a sample, because two halves of
+  the sample agreed with each other only at 0.47 (`turing`) and 0.79 (`queue`). No threshold or definition changed.
+  That plumbing run already hinted that R3 would fail, so R3 was not blind.
+- At the same point it was clear that `edit` and `uniform` exits depend on length only, so they're uninformative for R3.
